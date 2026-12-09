@@ -45,7 +45,7 @@ without the spelling step.
       "version": 1,
       "bytes": 7215762,
       "files": {"vi.syl": 2012345, "vi.bi": 26627524},
-      "url": "https://github.com/thanhcanhit/ghi-language-packs/releases/download/spell-vi-1/spell-vi-1.pack"
+      "url": "https://github.com/thanhcanhit/ghi-language-packs/releases/download/packs-1/spell-vi-1.pack"
     }
   ]
 }
@@ -55,7 +55,8 @@ without the spelling step.
   rebuild of that pack; the app replaces an older copy when it next needs it.
 - `bytes`: size of the `.pack` file (shown to the person before they agree).
 - `files`: the files inside and their sizes after unpacking (checked).
-- `url`: never changes for a given id and version (release assets are kept).
+- `url`: a file of release `packs-N`; it never changes for a given id and
+  version (releases are kept).
 
 ## `.pack` format
 
@@ -64,22 +65,26 @@ count, then per file a `uint16` name length, the UTF-8 name, a `uint32` size and
 the bytes. gzip's own checksum covers corruption; the sizes in the manifest
 cover a wrong or truncated file.
 
-## Building and publishing a pack
+## Building and publishing packs
 
-The build script lives in the app repository:
+One command, from the app repository (`../quick_note`):
 
 ```sh
-# from ../quick_note
-python3 tool/build_spell_packs.py <counts_prefix> <symspell_dict.txt> --out ../ghi-language-packs
+tool/publish_packs.sh ../ghi-tidy-spike/data/mix
 ```
 
-It writes `dist/<id>-<version>.pack` and updates `manifest.json`. Then, here:
+It rebuilds every pack, and when any changed: raises that pack's version,
+creates **one** release `packs-N` (N one more than the last) holding every new
+`.pack`, then commits and pushes `manifest.json`, after the files exist, so the
+app never sees a URL that is not there yet. Unchanged packs keep pointing at the
+release they came from; old releases stay, so installed apps keep working.
 
-1. Create a GitHub release with tag `<id>-<version>` (for example `spell-vi-2`)
-   and upload `dist/<id>-<version>.pack` as its asset.
-2. Commit and push `manifest.json` to `main` **after** the asset is uploaded, so
-   the app never sees a URL that does not exist yet.
-3. Old releases stay: installed apps keep working with the version they have.
+Needs the GitHub CLI logged in once (`gh auth login`).
+
+By hand (the same steps): `python3 tool/build_spell_packs.py <counts>
+<symspell_dict.txt> --out ../ghi-language-packs --release packs-N`, then a
+release `packs-N` on GitHub with the new files from `dist/`, then push
+`manifest.json`.
 
 The syllable counts come from the spike in `../ghi-tidy-spike` (Vietnamese
 Wikipedia and VietNews); see `LICENSES.md`.
