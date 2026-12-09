@@ -1,4 +1,25 @@
 {
   "schema": 1,
-  "packs": []
+  "packs": [
+    {
+      "id": "spell-vi",
+      "version": 1,
+      "bytes": 7207023,
+      "files": {
+        "vi.syl": 2048566,
+        "vi.bi": 26627524
+      },
+      "url": "https://github.com/thanhcanhit/ghi-language-packs/releases/download/spell-vi-1/spell-vi-1.pack"
+    },
+    {
+      "id": "spell-en",
+      "version": 1,
+      "bytes": 892431,
+      "files": {
+        "en.freq": 1332880,
+        "en.lex": 993129
+      },
+      "url": "https://github.com/thanhcanhit/ghi-language-packs/releases/download/spell-en-1/spell-en-1.pack"
+    }
+  ]
 }
