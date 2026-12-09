@@ -1,5 +1,8 @@
 # Where the data comes from
 
+`LICENSE` (MIT) covers this repository's own text. The pack data does not fall
+under it: each pack keeps the licence of its sources, below.
+
 Each pack is derived data (counts and word lists), built by
 `quick_note/tool/build_spell_packs.py`. The packs keep the licences of their
 sources.
