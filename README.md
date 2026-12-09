@@ -17,7 +17,7 @@ licences. Nothing here runs on its own.
 
 ```
 manifest.json        what the app reads first: every pack, its version, size and URL
-dist/                built .pack files (not in git; uploaded as release assets)
+packs/               the .pack files, served straight from this repository
 LICENSES.md          where each pack's data comes from, and under which licence
 ```
 
@@ -28,8 +28,9 @@ LICENSES.md          where each pack's data comes from, and under which licence
    (at most once a day; it keeps the last copy).
 2. When a feature needs a pack that is missing (for example the iron of Làm gọn
    on Vietnamese text), the app asks once: "Sửa dấu tiếng Việt cần tải 7 MB".
-3. On yes, it downloads the pack's `url` (a release asset of this repository),
-   unpacks it into its own storage and checks the sizes against the manifest.
+3. On yes, it downloads the pack's `url` (a file in `packs/` of this repository,
+   through `raw.githubusercontent.com`), unpacks it into its own storage and
+   checks the sizes against the manifest.
 
 The app never needs a pack to work: without one, Làm gọn still tidies, only
 without the spelling step.
@@ -45,7 +46,7 @@ without the spelling step.
       "version": 1,
       "bytes": 7215762,
       "files": {"vi.syl": 2012345, "vi.bi": 26627524},
-      "url": "https://github.com/thanhcanhit/ghi-language-packs/releases/download/packs-1/spell-vi-1.pack"
+      "url": "https://raw.githubusercontent.com/thanhcanhit/ghi-language-packs/main/packs/spell-vi-1.pack"
     }
   ]
 }
@@ -55,8 +56,8 @@ without the spelling step.
   rebuild of that pack; the app replaces an older copy when it next needs it.
 - `bytes`: size of the `.pack` file (shown to the person before they agree).
 - `files`: the files inside and their sizes after unpacking (checked).
-- `url`: a file of release `packs-N`; it never changes for a given id and
-  version (releases are kept).
+- `url`: `packs/<id>-<version>.pack` in this repository. A new version gets a
+  new file name, so a cached old file is never mistaken for a new one.
 
 ## `.pack` format
 
@@ -73,18 +74,11 @@ One command, from the app repository (`../quick_note`):
 tool/publish_packs.sh ../ghi-tidy-spike/data/mix
 ```
 
-It rebuilds every pack, and when any changed: raises that pack's version,
-creates **one** release `packs-N` (N one more than the last) holding every new
-`.pack`, then commits and pushes `manifest.json`, after the files exist, so the
-app never sees a URL that is not there yet. Unchanged packs keep pointing at the
-release they came from; old releases stay, so installed apps keep working.
-
-Needs the GitHub CLI logged in once (`gh auth login`).
-
-By hand (the same steps): `python3 tool/build_spell_packs.py <counts>
-<symspell_dict.txt> --out ../ghi-language-packs --release packs-N`, then a
-release `packs-N` on GitHub with the new files from `dist/`, then push
-`manifest.json`.
+It rebuilds every pack; for each one whose files changed it raises the version,
+writes `packs/<id>-<version>.pack` (removing the superseded file; git history
+keeps it) and updates `manifest.json`, then commits and pushes the files and the
+manifest together. With nothing changed it does nothing. No release, no extra
+tool: only push access to this repository.
 
 The syllable counts come from the spike in `../ghi-tidy-spike` (Vietnamese
 Wikipedia and VietNews); see `LICENSES.md`.
