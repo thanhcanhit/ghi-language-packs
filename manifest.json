@@ -9,7 +9,7 @@
         "vi.syl": 2048566,
         "vi.bi": 26627524
       },
-      "url": "https://github.com/thanhcanhit/ghi-language-packs/releases/download/packs-1/spell-vi-1.pack"
+      "url": "https://raw.githubusercontent.com/thanhcanhit/ghi-language-packs/main/packs/spell-vi-1.pack"
     },
     {
       "id": "spell-en",
@@ -19,7 +19,7 @@
         "en.freq": 1332880,
         "en.lex": 993129
       },
-      "url": "https://github.com/thanhcanhit/ghi-language-packs/releases/download/packs-1/spell-en-1.pack"
+      "url": "https://raw.githubusercontent.com/thanhcanhit/ghi-language-packs/main/packs/spell-en-1.pack"
     }
   ]
 }
