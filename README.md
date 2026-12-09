@@ -34,7 +34,7 @@ LICENSES.md          where each pack's data comes from, and under which licence
 The app never needs a pack to work: without one, Làm gọn still tidies, only
 without the spelling step.
 
-## `manifest.json`
+## `manifest.json` (example values)
 
 ```json
 {
